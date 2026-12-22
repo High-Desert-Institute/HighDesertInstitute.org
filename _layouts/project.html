@@ -6,9 +6,9 @@ layout: default
 
 <h1>
   {% if page.link %}
-    <a href="{{ project_link }}" target="_blank" rel="noopener">{{ page.title }}</a>
+    <a href="{{ project_link }}" target="_blank" rel="noopener">{{ page.heading | default: page.title }}</a>
   {% else %}
-    {{ page.title }}
+    {{ page.heading | default: page.title }}
   {% endif %}
 </h1>
 

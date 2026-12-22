@@ -1,0 +1,49 @@
+# Canonical HDI repository affiliations. Use one GitHub owner/repository per
+# project, regardless of how many times or where it is checked out.
+# Gitlinks and .gitmodules determine placement and revisions. Inclusion here
+# does not request a checkout, update, or change to any project's governance.
+# Validate with python scripts/check_repos.py. See AGENTS.md for classification.
+
+# HDI's umbrella and its direct and nested project repositories.
+org:
+  - High-Desert-Institute/HighDesertInstitute.org
+  - High-Desert-Institute/Babbage-Cubes
+  - High-Desert-Institute/biblioteca-noetica
+  - High-Desert-Institute/complex-futures.org
+  - High-Desert-Institute/cyberpony-express-bbs
+  - High-Desert-Institute/dog0
+  - High-Desert-Institute/FeedSource.org
+  - High-Desert-Institute/forecast-convergence-analysis
+  - High-Desert-Institute/forecast-retrospective
+  - High-Desert-Institute/hdi.ngo
+  - High-Desert-Institute/Librarian
+  - High-Desert-Institute/LocalNet
+  - High-Desert-Institute/Meshtastic-LLM
+  - High-Desert-Institute/OpenZineProject.org
+  - High-Desert-Institute/pubsub
+
+# Independently hosted projects and shared frameworks with an HDI connection.
+# Review each repository individually, never an entire personal account.
+affiliated:
+  # Pathfinders projects
+  - cjtrowbridge/All-Seeing-Eye
+  - cjtrowbridge/DIY-Weather-Satellite-Uplink
+  # Artificers tools
+  - cjtrowbridge/vibe-cutting
+  - cjtrowbridge/vibe-modeling
+  # Shared infrastructure, including legacy mounts in constituent projects
+  - cjtrowbridge/agentic-pipelines
+  - cjtrowbridge/agentic-styleguides
+  - cjtrowbridge/agents
+
+# External designs, references and dependencies used by the projects.
+third_party:
+  - arkypita/LaserGRBL
+  - BelfrySCAD/BOSL2
+  - CadQuery/cadquery
+  - florianfesti/boxes
+  - kb1dds/large_astrolabe
+  - kb1dds/small_astrolabe
+  - looooo/freecad.gears
+  - meadiode/cq_gears
+  - meshtastic/python

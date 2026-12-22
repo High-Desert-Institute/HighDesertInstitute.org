@@ -1,71 +1,29 @@
-# Playbook: Add Project Repository Submodule
+# Attach a pinned project repository
 
-This playbook describes the standard procedure for attaching a code/design repository to an existing project by adding it as a git submodule at:
+Use this procedure for a project that needs a pinned checkout. For other
+cases see [repository linking](how_to_add_or_link_a_repository.md).
 
-- `projects/<project_slug>/repository/`
-
-This is a common site pattern and keeps each project page and its canonical repo linked together.
-
-This playbook is written to be safe to run multiple times: it avoids duplicating `.gitmodules` entries and avoids re-adding an existing submodule.
-
-## Inputs required
-
-- `project_slug`: The existing project folder name (e.g. `hacking-weather-satellite-uplink`).
-- `repo_url`: The git URL for the project repository (e.g. `https://github.com/org/repo`).
-
-## Steps
-
-### 1) Confirm the project exists
-
-- Verify `projects/<project_slug>/index.md` exists.
-- If it does not exist, stop: this playbook only applies to existing projects.
-
-### 2) Decide the destination path
-
-- Destination path (standard):
-  - `projects/<project_slug>/repository`
-
-Idempotency check:
-- If that path already exists, determine which case applies:
-  - If it is already a git submodule, do not try to add it again.
-  - If it is a normal directory (not a submodule), stop and ask for guidance (converting a normal directory into a submodule is a separate, higher-risk operation).
-
-### 3) Check for an existing submodule entry
-
-Inspect `.gitmodules`:
-
-- If there is already an entry for `projects/<project_slug>/repository`, verify its `url` matches `repo_url`.
-  - If it matches: nothing to do (already configured).
-  - If it differs: stop and ask for guidance (changing submodule URLs can be disruptive if other contributors have clones).
-
-### 4) Add the submodule
-
-From the repository root:
-
-- Run:
-  - `git submodule add <repo_url> projects/<project_slug>/repository`
-
-Notes:
-- This creates/updates `.gitmodules` and writes the gitlink for the submodule at that path.
-- If the command fails due to network restrictions, do not partially improvise a fake submodule by hand. Capture the error and ask the user to run the command locally (or grant access), then continue from Step 5.
-
-### 5) Initialize/sync (if needed)
-
-If the submodule exists but is not initialized in the working tree:
-
-- Run:
-  - `git submodule update --init --recursive projects/<project_slug>/repository`
-
-If a URL was changed intentionally (rare):
-
-- Run:
-  - `git submodule sync --recursive`
-
-### 6) Verify and finish
-
-- Confirm `projects/<project_slug>/repository/` contains the expected repository content.
-- Confirm `.gitmodules` contains exactly one entry for the submodule path.
-- Ensure `git status` shows:
-  - `.gitmodules` changed (when newly added), and
-  - the submodule gitlink recorded (as a path change under `projects/<project_slug>/repository`).
-
+1. Confirm the requested repository URL and the existing project page at
+   `projects/<slug>/index.md`. Agree on the canonical working repository with
+   the project team. Substitute the actual slug and URL in the commands below.
+2. Inspect `.gitmodules`, `git ls-files --stage -- projects/<slug>/repository`
+   and the destination directory. A gitlink has mode `160000`. If the URL and
+   path already match, skip adding it. Resolve URL differences, ordinary files or
+   inconsistent declarations with the team before changing them.
+3. To register a new checkout, run
+   `git submodule add <repo_url> projects/<slug>/repository`.
+   For an existing uninitialized checkout, run
+   `git submodule update --init -- projects/<slug>/repository`.
+   Preserve existing working copies. Select nested repositories separately.
+   On failure report the command and state of the checkout. Never fake a gitlink.
+4. Link the project page to its repository. Review `_config.yml` and exclude
+   working files from publication unless their publication is intentional.
+5. Verify the declared URL, a single path entry, and the intended checkout
+   revision with `git submodule status -- projects/<slug>/repository`.
+   Review the staged gitlink and `.gitmodules` changes for a new registration.
+   Check the project page and publication output.
+6. Run `python scripts/check_repos.py` in the umbrella. Classify newly discovered
+   repositories using the [registry rules](../AGENTS.md#repository-classification).
+   Repeat until coverage is complete, including any new nested declarations.
+   Follow the
+   [checkpoint procedure](how_to_commit_and_push_changes.md) before committing.

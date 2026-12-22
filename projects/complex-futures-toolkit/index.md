@@ -5,11 +5,15 @@ slug: complex-futures-toolkit
 guilds:
    - complex-futures
 link: "https://complex-futures.org"
+links:
+  Repository: "https://github.com/High-Desert-Institute/complex-futures.org"
 summary: >-
    A reusable “Community Health & Environment Toolkit” that lets neighborhoods measure problems and conditions, turn that into forecasts, and uses the results to drive policy briefs, campaigns, and concrete demands.
 ---
 
 # Complex-Futures.org Toolkit
+
+[Toolkit repository](https://github.com/High-Desert-Institute/complex-futures.org)
 
 **One-sentence vision:** Build a reusable “Community Health & Environment Toolkit” that lets neighborhoods measure problems and conditions (air, environment, social determinants of health), turn that into forecasts and visualizations, and then uses the results to drive policy briefs, campaigns, and concrete demands.
 

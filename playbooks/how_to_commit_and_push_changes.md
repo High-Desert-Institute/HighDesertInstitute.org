@@ -1,78 +1,27 @@
-# Playbook: How to Commit and Push Changes
+# Save an HDI checkpoint
 
-*Status: Draft*
+Use this procedure for website, governance and journal changes alike.
 
-## Objective
-Provide a repeatable workflow to summarize staged changes, propose a commit message, commit after explicit user approval, and push to `origin` only after explicit push approval, without assuming untracked files should be added.
-
-## Prerequisites
-*   Git installed and available in your shell.
-*   Changes staged (`git add ...`).
-*   Access to the remote `origin`.
-
-## Step-by-Step Instructions
-
-1.  **Check Repository Status**
-    *   Command: `git status -sb`
-    *   Expected: Shows staged files under `Changes to be committed`, and any untracked files under `??`.
-    *   If nothing staged: run `git add <files>` and re-check.
-
-2.  **Confirm Active Plan and Docs Are Updated**
-    *   Ensure the active plan file is updated to reflect completed checklist items and any approved revisions.
-    *   Ensure summary content includes active plan path and checklist item deltas for this checkpoint.
-    *   If any plan file moved/changed, run `python scripts/regenerate_plan_indexes.py` before commit.
-    *   Ensure playbooks/docs (if relevant) are updated before committing.
-    *   If anything is missing, update it first, then return to Step 1.
-
-3.  **Handle Untracked Files (Never Assume They Should Be Added)**
-    *   If untracked files exist, list them explicitly and ask the user to choose one of:
-        *   **Add to Git Ignore** add untracked files to `.gitignore`, then re-check status.
-        *   **Add** specific untracked files to staging, then re-check status.
-    *   Do not add new files without explicit user instruction.
-
-4.  **Review Staged Diff**
-    *   Command: `git diff --staged`
-    *   Optional summary: `git diff --staged --stat`
-    *   If no staged changes appear, return to Step 1.
-
-5.  **Summarize Changes**
-    *   Read the staged diff and produce:
-        *   A concise bullet list of changes since the last commit.
-        *   Active plan path + checklist items updated in this checkpoint.
-        *   A single-sentence commit message suggestion (imperative mood).
-
-6.  **Prompt Journal Create/Update**
-    *   After presenting the summary, ask:
-        *   whether to create today's journal entry (if missing), and/or
-        *   whether to append relevant checkpoint details to today's journal entry.
-    *   If approved, perform the journal create/update before commit.
-    *   If non-journal repository changes are in scope and journal create/update is not approved, stop before commit.
-
-7.  **Request Approval**
-    *   Ask the user to approve:
-        *   the change summary,
-        *   the commit message,
-        *   whether to commit now,
-        *   whether to push after commit.
-    *   Confirm how to handle any untracked files (ignore, add specific files, or stop).
-    *   Do **not** commit or push until explicit approval is given for each action.
-
-8.  **Commit After Approval**
-    *   Command: `git commit -m "<approved message>"`
-    *   Expected: Commit created with the approved message.
-    *   If commit fails: re-check staged files and resolve any errors.
-
-9.  **Push to Origin (Only If Approved)**
-    *   Command: `git push origin HEAD`
-    *   Expected: Remote updated with the new commit.
-    *   If push fails: capture the error output and report it.
-
-## Reminder
-*   First law of vibe coding: commit after every approved completed checkpoint.
-*   This playbook governs git actions and intentionally does not require separate documentation updates merely to record that a commit/push happened.
-*   This playbook intentionally omits a separate "Lifecycle Compliance" section because lifecycle compliance is documented in the governing task plan and execution playbook; this file defines the git execution workflow used within that lifecycle.
-
-## Verification
-*   `git log -1 --oneline` shows the new commit.
-*   `git status -sb` is clean.
-*   `git push origin HEAD` succeeds.
+1. Run `git status -sb`, `git diff` and `git diff --cached`. Identify changes
+   belonging to this task. Leave unrelated and unrequested untracked files alone.
+   If a submodule pointer moved, verify its destination and the intent to record it.
+2. Check affected documentation, links and behavior. For plan changes run
+   `python scripts/regenerate_plan_indexes.py --check` and resolve stale indexes.
+3. Summarize changes, verification, remaining uncertainties and applicable plan
+   items. Propose a concise commit message. Offer to append a material checkpoint
+   to `journal/YYYY-MM-DD.md` after the summary. Use local time and preserve
+   existing entries. Add only approved journal material. Copy user intentions and
+   reflections verbatim or leave them blank.
+4. Confirm authorization for the commit and separately for any push. Journal
+   entries follow the same rule. Never infer branch creation permission.
+5. Stage only agreed paths or hunks. Review `git diff --cached --stat`,
+   `git diff --cached --check` and the staged patch. If unrelated changes are
+   staged, preserve them and resolve scope before committing. Never use a blanket
+   rollup for this workflow.
+6. Run `python scripts/check_repos.py --staged` before every umbrella commit.
+   Resolve [classification errors](../AGENTS.md#repository-classification),
+   review any registry edits with the intended scope and rerun after staging.
+   Require exit 0. Report incomplete checks and retry when access returns.
+7. Commit the approved scope and verify `git log -1 --oneline` and `git status -sb`.
+   If a push was approved, check the branch and destination before pushing.
+   Verify the remote result. Report any failure and remaining local work.

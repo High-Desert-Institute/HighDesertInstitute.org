@@ -1,6 +1,7 @@
 ---
 layout: project
 title: Tools
+heading: Making Tools
 slug: tools
 guilds:
   - artificers

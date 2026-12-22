@@ -7,7 +7,7 @@ This playbook describes the procedure for adding a new project to the High Deser
 - `project_name`: The display name of the project.
 - `project_slug`: A URL-friendly version of the name (kebab-case).
 - `guilds`: A list of guild slugs associated with this project.
-  - **Why:** All projects are owned by a particular guild; the purpose of guilds is to facilitate projects.  This link directs contributors to the groups that can help them get involved.
+  - **Why:** Use the participating guilds’ existing identifiers.  This link directs contributors to the groups that can help them get involved.
   - **Effect:** The project will automatically appear on the associated Guild's page under "Current Projects", and the Guild will be listed on the Project's page. This creates a bidirectional link that helps users navigate between projects and the communities that support them.
 - `summary`: A brief summary of the project.
 - `description`: A longer description of the project (optional, defaults to summary).
@@ -39,15 +39,14 @@ This playbook describes the procedure for adding a new project to the High Deser
       <summary>
     ---
 
-    # <project_name>
-
-    <description>
+    <optional additional details>
     ```
 
-4.  **Review Associated Guild Page**
-    - **Migrate Content:** Most guilds have some dummy text about future projects on their pages. If this new project is already explained there, move that text to the body of the new project page and remove it from the guild page.
-    - **Verify Layout:** Ensure the guild page (`guilds/<guild_slug>/index.md`) has the following frontmatter so the project appears automatically:
-      ```yaml
-      layout: guild
-      guild_id: <guild_slug>
-      ```
+4. **Verify the page and guild links**
+   - Check each guild page uses the `guild` layout and a matching `guild_id`.
+   - Check the project appears in the project listing and on each relevant guild page.
+   - Preserve original guild material. Coordinate any move with the authors and
+     leave a link to the new location.
+   - A page can start with a summary and links. Only follow the
+     [submodule procedure](add_project_repository_submodule.md) when a pinned
+     working copy is wanted.

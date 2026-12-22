@@ -1,110 +1,111 @@
-# HighDesertInstitute.org
-Our public website
+# High Desert Institute
 
+This repository brings together the [public website](https://highdesertinstitute.org),
+organizational records and links to independently maintained projects. You can
+use it to contribute to HDI or find ideas to adapt elsewhere.
 
-The idea is that anyone can submit edits or updates or new pages related to the projects they're working on. And then the website can become a shared repository of all the projects we are working on, where we can all help each other and anyone in the world can contribute to the work.
+## Understanding the organization
 
-This website is live at [highdesertinstitute.org](https://highdesertinstitute.org)!
+Start with [what we do](index.md). Browse [guilds](guilds/), [projects](projects/)
+and [outposts](outposts/) to find people and initiatives working on a particular
+need. The [orientation guide](AGENTS.md#where-to-look) shows where to find
+board posts, research, history, creative work and current plans.
+For a question that spans projects, follow the
+[research playbook](playbooks/how_to_understand_the_organization.md).
 
+## Repository structure
 
-## Some notes on how Jekyll works and how to edit pages...
+- Website pages generally use `index.md`. Shared presentation lives in
+  `_layouts/`, `_includes/` and `assets/`. Jekyll settings live in `_config.yml`.
+- A project page can stand alone. Some projects also link a separate working
+  repository under `projects/<slug>/repository/`. See [.gitmodules](.gitmodules)
+  for actual checkout paths.
+- [repos.yaml](repos.yaml) records repository affiliations across the umbrella,
+  including nested projects. See [workspace setup](playbooks/how_to_set_up_a_workspace.md)
+  to choose which repositories to initialize.
+- [Playbooks](playbooks/) describe HDI procedures. [Plans](plans/) and
+  [journals](journal/) preserve ongoing work and decisions.
 
-For any directory in this repository, there should be an index.md. This file can be [edited as markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax). You can preview your changes in the preview tab, or edit the file locally on your machine before submitting a pull request. A member of the team will then review and approve your changes before they go live on the main public site.
+## Getting started
 
-There should also be a readme.md which contains devops details such as what you're reading now. This information is not necessary of helpful on the public website; only for people who are editing the public website.
+Use [workspace setup](playbooks/how_to_set_up_a_workspace.md) to choose a
+project, a guild, the organization or specific dependencies. For existing
+checkouts, follow [repository maintenance](playbooks/how_to_update_working_repositories.md)
+to fetch upstream changes or record new submodule revisions in parent repositories.
 
-If you would like to help with the process of reviewing pull requests, please reach out to CJ in the DevOps channel of the discord.
+For a page edit, open the Markdown file on GitHub, edit it, preview the change
+and submit a pull request. For local work, GitHub Desktop and VS Code are
+optional. A plain clone contains the website and organizational records.
 
-## IMPORTANT: Scope of Work
+```sh
+git clone https://github.com/High-Desert-Institute/HighDesertInstitute.org.git
+cd HighDesertInstitute.org
+```
 
-In general, changes to the home page, global css files, and the pages that list sub-pages (/blog, /outposts, /guilds, etc) are off limits unless there is some compelling reason to change them. It's important to maintain a consistent look and feel across the site. Think of these as the root scope; the board's section of the website. 
+To work with an existing project, check its page and initialize just the required
+path at the recorded revision. For example, to inspect Librarian, run
 
-If you are working on a guild or one of it's projects, feel free to make any changes the guild wants to the pages in its section of the website. It's fine to use a different template or layout for your pages if that's what your group agrees to. Remember that you need to discuss changes with your project colleagues before requesting to make them.
+```sh
+git submodule update --init -- projects/librarian/repository
+```
 
-If you are part of a Cyberpony Express Node site, feel free to edit or create subpages within the directory for that site. Remember that you need to discuss changes with the other people working on that site before requesting to make them.
+Read the project's own instructions before selecting nested dependencies. Use
+`git submodule status` to inspect direct checkouts. A leading minus indicates
+an uninitialized path. A plus indicates a different revision from the index.
+Check local changes before switching revisions. A full recursive checkout can
+include third-party libraries, archives and unrelated tooling.
 
-No matter what scope you're working under, other people are working there too. Any changes need to be socialized and consensus built with your colleageues before the changes are made. This doesn't mean you need an internal review of every tweak and change, but no one who's working with you on your project should be surprised to hear that you've submitted a pull request.
+## Working with agents
 
-The exception to these rules is for any factual errors or inconsistencies. If you notice something that is incorrect, please request to change it. Make sure to include details about what the error is and why you think it should be changed. If you are not sure if something is correct, please ask in the DevOps channel of the discord or wherever appropriate.
+[AGENTS.md](AGENTS.md) is HDI's root guidance. Point an agent there and tell
+it your goal. The site itself supplies organizational context. For shared
+planning or framework procedures, initialize the pinned framework when needed.
 
+```sh
+git submodule update --init -- agentic-pipelines
+```
 
-## Recommended Editing Setup
+## Contributing
 
-- Download github desktop for free. This allows you to stage your changes and submit them all at once.
-- Download vs code to edit the pages. This has good integration for copilot which will help a lot for debugging and completions.
+Ideas, questions, research links, unfinished experiments and corrections are
+welcome. Improve the existing page or working document closest to the subject.
+Give readers enough context to distinguish a proposal from a decision. If an
+idea develops into a project, follow the [project playbook](playbooks/add_project.md).
+A team member reviews pull requests before publication. Contact CJ in the
+DevOps Discord channel if you would like to help review contributions.
 
-TODO put together a good self-hosted, open-source alternative set of recommendations running completions with something like QwQ-32b instead.
+## Governance and scope of work
 
+- Coordinate changes to the homepage, global CSS and shared listing pages with
+  the board. Keep shared presentation consistent and explain the need for changes.
+- Guilds and project teams can choose layouts and content within their sections.
+  Discuss changes with collaborators and build consensus before submitting.
+- Cyberpony Express Node contributors can edit or add pages within their site's
+  directory after coordinating with the other people working on that site.
+- Request factual corrections anywhere. Include the evidence and explain the
+  discrepancy. Ask in the DevOps Discord channel if uncertain.
 
-## Guilds and Projects (how they work, and how to add new ones)
+## Guilds and projects
 
-This site is designed so guilds and project teams can update their own pages without needing to edit global site plumbing. Most of the “index” pages (like `/guilds/` and `/projects/`) automatically discover entries by scanning the repository for pages in the right folder structure.
+Jekyll discovers guilds at `guilds/<slug>/index.md` and projects at
+`projects/<slug>/index.md`. The [projects listing](projects/index.md) also checks
+for a top-level project `README.md` when the index is absent. Use a stable
+`guild_id` and match it in each project's `guilds` list. The
+[guild layout](_layouts/guild.html) generates the associated project list.
 
-The short version:
-
-- A **guild** is a lightweight “org unit” page under `guilds/<guild-slug>/index.md`.
-- A **project** is a page under `projects/<project-slug>/index.md`.
-- Projects are linked to guilds via a simple front-matter field: `guilds: [<guild-slug>, ...]`.
-- Project repositories should be added as **git submodules** under `projects/<project-slug>/repository/` so anyone (and any agent) can clone this whole org with full context.
-
-### How guild pages work
-
-Guilds are discovered by `guilds/index.md` using the path shape:
-
-- Included in the guild list if the page path is `guilds/<slug>/index.md` (exactly 3 path parts).
-
-Guild pages typically use the `guild` layout (`_layouts/guild.html`). That layout renders the page content, then automatically lists the projects that declare they belong to the guild.
-
-#### What Jekyll expects for a guild
-
-Create:
-
-- `guilds/<guild-slug>/index.md`
-
-Recommended front matter (example):
+### Guild front matter
 
 ```yaml
 ---
 layout: guild
-title: "My Guild Name"
-guild_id: my-guild-slug
-blurb: "Short description shown on /guilds"
+title: "My Guild"
+guild_id: my-guild
+blurb: "Short description for the guild listing"
 thumbnail: /assets/images/my-guild.jpg
 ---
 ```
 
-Fields used by the site:
-
-- `layout: guild` is what enables the “Current Projects in this Guild” section.
-- `guild_id` is the canonical slug. This is what projects reference.
-- `title` is what gets displayed in lists and badges.
-- `blurb` is shown on `/guilds/`.
-- `thumbnail` is optional, shown on `/guilds/`.
-
-#### How guild → projects linking works
-
-`_layouts/guild.html` collects all pages under `projects/` and filters them to those whose front matter contains the guild slug:
-
-- `p.guilds contains page.guild_id`
-
-So the guild page doesn’t need to manually maintain a list of projects as long as each project sets `guilds:` correctly.
-
-### How project pages work
-
-Projects are discovered by `projects/index.md` using the path shape:
-
-- Included in the projects table if the page path is `projects/<slug>/index.md` (exactly 3 path parts).
-- There’s also a fallback: if `projects/<slug>/index.md` doesn’t exist, it will look for `projects/<slug>/README.md`.
-
-Projects typically use the `project` layout (`_layouts/project.html`). That layout renders the project title + optional primary link + summary, then shows the page content.
-
-#### What Jekyll expects for a project
-
-Create:
-
-- `projects/<project-slug>/index.md`
-
-Recommended front matter (example):
+### Project front matter
 
 ```yaml
 ---
@@ -112,57 +113,73 @@ layout: project
 title: "My Project"
 slug: my-project
 guilds:
-	- my-guild-slug
-summary: >-
-	A short summary shown on /projects and at the top of the project page.
-link: "https://github.com/ORG/REPO" # optional (makes the title link out)
-links: # optional (adds extra links in the /projects table)
-	Repo: "https://github.com/ORG/REPO"
-	Docs: "https://example.com"
+  - my-guild
+summary: "Short description for the project listing"
+link: "https://example.org/"
+links:
+  Repo: "https://github.com/ORG/REPO"
 ---
 ```
 
-Fields used by the site:
+The guild thumbnail and project links are optional. Use an existing image.
+The primary `link` controls the linked project title and visit button.
+Named `links` appear in the listing. Check the project and its guild pages
+after editing. See the [project subpage procedure](playbooks/add_project_subpage.md)
+when splitting an existing page.
 
-- `title` is displayed everywhere.
-- `summary` (or `blurb`) is shown in the `/projects/` table and also rendered near the top of the project page.
-- `guilds` is used to:
-	- display badges/links on `/projects/`
-	- include the project in a guild page’s “Current Projects” list
-- `link` (optional):
-	- on `/projects/`, the project name points to `link` instead of the internal page
-	- on the project page, the header becomes clickable and a “Visit Project Site” button appears
-- `links` (optional): additional labeled URLs shown in the `/projects/` table.
+## Editing the website
 
-### Adding a tool to the Artificers’ Tools index
+Use the [website contribution playbook](playbooks/how_to_contribute_to_the_website.md)
+to find the source page and check where your changes will appear.
 
-Copy `projects/tools/tools/astrolabes/readme.md` to `projects/tools/tools/<slug>/readme.md`. Keep the lowercase filename and set the title, date, summary, and permalink for the new tool. Use `/projects/tools/tools/<slug>/` as the permalink. The Tools page lists these entries newest first, and the README body becomes the tool’s detail page. If you add a design repository inside the tool folder, link to its GitHub page and add the submodule path to the Jekyll exclusions in `_config.yml`.
+Use Markdown with YAML front matter for published pages. Preview headings,
+relative links and images. Check shared layouts in a Jekyll preview when available.
 
-### Adding a project repository as a submodule (recommended)
+For the Artificers' Tools index, copy
+[the astrolabes example](projects/tools/tools/astrolabes/readme.md) to
+`projects/tools/tools/<slug>/readme.md`. Keep the lowercase filename. Set the
+title, date, summary and permalink `/projects/tools/tools/<slug>/`. The Tools
+page lists entries newest first and the README body becomes the detail page.
+Link any design repository and exclude its checkout in `_config.yml`.
 
-If a project has its own code repository, include it here as a git submodule:
+## Adding project repositories
 
-- `projects/<project-slug>/repository/`
+Use [the repository linking guide](playbooks/how_to_add_or_link_a_repository.md)
+to choose a reference, project homepage, or pinned working copy.
 
-Why this matters:
+## Checking repository affiliations
 
-- Contributors can clone this website repo *once* with `--recurse-submodules` and have a complete working set.
-- Agents and tooling get full “organization context” across all projects without needing to guess which repos are relevant.
-- The website can link directly to `./repository/README.md` (many projects already do).
+Run from the umbrella root with Git, Python 3.10+ and PyYAML. If needed, install
+PyYAML in your Python environment with `python -m pip install PyYAML`.
 
-There are helper scripts (`rollup.bat` and `rollup.sh`) that update submodules recursively and create a single commit when submodule pointers change.
+| Command | Coverage |
+| --- | --- |
+| `python scripts/check_repos.py` | Working copies of the registry and root declarations, using the index for gitlink revisions |
+| `python scripts/check_repos.py --staged` | Registry, declarations and pins recorded in the index for the next umbrella commit |
+| `python scripts/check_repos.py --offline` | Local evidence only. Can be combined with `--staged`. |
+| `python scripts/check_repos.py --staged --github-cli` | Use an existing authenticated GitHub CLI session for the same scan when anonymous API limits are restrictive. |
 
-### Quick checklist (copy/paste)
+The checker reads the public HDI GitHub inventory and walks submodules from
+the umbrella through organizational and affiliated repositories. It reads
+each parent at the recorded revision, using local Git objects when available
+and the public GitHub API otherwise. It counts third-party repositories but
+stops before their dependencies. No checkout, file edit or staging is performed.
 
-**New guild**
+Exit **0** means the scan passed. **1** means a registry or input error.
+**2** means incomplete coverage, including offline runs, API limits or
+inaccessible pins. Errors take precedence over gaps. The public inventory
+cannot establish coverage of private repositories. Unseen entries trigger a
+warning so you can investigate without losing historical affiliations.
 
-- [ ] Create `guilds/<guild-slug>/index.md`
-- [ ] Set `layout: guild`, `title`, and `guild_id: <guild-slug>`
-- [ ] Add `blurb` (for `/guilds/`) and optional `thumbnail`
+Follow the [classification rules](AGENTS.md#repository-classification) to add
+missing identities. Rerun after edits and check the staged version before
+committing. A local preview cannot certify the public inventory.
 
-**New project**
+## Development tools
 
-- [ ] Create `projects/<project-slug>/index.md`
-- [ ] Set `layout: project`, `title`, `slug`, `summary`
-- [ ] Set `guilds: [<guild-slug>, ...]` to link it into the right guild page(s)
-- [ ] If there’s a code repo, add it as `projects/<project-slug>/repository/` (submodule)
+After changing a plan, run `python scripts/regenerate_plan_indexes.py`, then
+`python scripts/regenerate_plan_indexes.py --check`.
+
+The workspace procedures use Git directly. Updating a checkout and
+[committing a pointer change](playbooks/how_to_commit_and_push_changes.md)
+are separate decisions.

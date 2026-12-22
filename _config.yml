@@ -1,5 +1,11 @@
-# Keep linked design repositories available to contributors without publishing their contents.
+# Keep working checkouts and their independent sites out of the umbrella build.
 exclude:
+  - projects/babbage-cubes/repository/
+  - projects/complex-futures-toolkit/repository/
+  - projects/dog0/repository/
+  - projects/feedsource/repository/
+  - projects/forecast-convergence-analysis/repository/
+  - projects/hdi-ngo/repository/
   - projects/tools/vibe-modeling/
   - projects/tools/vibe-cutting/
   - projects/tools/tools/astrolabes/small_astrolabe/

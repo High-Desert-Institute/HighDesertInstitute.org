@@ -11,6 +11,9 @@ summary: >
 
 # PubSub
 
+The Lorekeepers are also exploring peer-to-peer publishing through
+[FeedSource.org](/projects/feedsource/).
+
 **PubSub** is a C++17 application with a high-performance TUI (Text User Interface) that reads and publishes across decentralized protocols. It is designed to be a powerful tool for information management in off-grid and mesh environments.
 
 ## Overview

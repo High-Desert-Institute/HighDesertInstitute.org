@@ -25,9 +25,6 @@
 [submodule "projects/forecast-convergence-analysis/repository"]
 	path = projects/forecast-convergence-analysis/repository
 	url = https://github.com/High-Desert-Institute/forecast-convergence-analysis/
-[submodule "agents"]
-	path = agents
-	url = https://github.com/cjtrowbridge/agents
 [submodule "projects/biblioteca-noetica/repository"]
 	path = projects/biblioteca-noetica/repository
 	url = https://github.com/High-Desert-Institute/biblioteca-noetica
@@ -43,3 +40,21 @@
 [submodule "projects/tools/tools/astrolabes/large_astrolabe"]
 	path = projects/tools/tools/astrolabes/large_astrolabe
 	url = https://github.com/kb1dds/large_astrolabe
+[submodule "agentic-pipelines"]
+	path = agentic-pipelines
+	url = https://github.com/cjtrowbridge/agentic-pipelines.git
+[submodule "projects/babbage-cubes/repository"]
+	path = projects/babbage-cubes/repository
+	url = https://github.com/High-Desert-Institute/Babbage-Cubes.git
+[submodule "projects/dog0/repository"]
+	path = projects/dog0/repository
+	url = https://github.com/High-Desert-Institute/dog0.git
+[submodule "projects/feedsource/repository"]
+	path = projects/feedsource/repository
+	url = https://github.com/High-Desert-Institute/FeedSource.org.git
+[submodule "projects/complex-futures-toolkit/repository"]
+	path = projects/complex-futures-toolkit/repository
+	url = https://github.com/High-Desert-Institute/complex-futures.org.git
+[submodule "projects/hdi-ngo/repository"]
+	path = projects/hdi-ngo/repository
+	url = https://github.com/High-Desert-Institute/hdi.ngo.git

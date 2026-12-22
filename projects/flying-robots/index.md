@@ -265,4 +265,6 @@ We focus on small drones (under 55 lbs) and robots operating primarily on privat
 
 ---
 
+For a four-legged approach to ground travel, see [dog0](/projects/dog0/).
+
 [← Back to Cyberpony Express](/projects/cyberpony-express/)
